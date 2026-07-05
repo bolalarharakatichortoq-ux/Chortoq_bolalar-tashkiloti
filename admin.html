@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin panel — Bolalar Harakati Chortoq</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- ============ LOGIN SCREEN ============ -->
+<div id="login-screen">
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="mark">🌿</div>
+      <div><b>Bolalar Harakati</b><span>Chortoq tumani · Admin</span></div>
+    </div>
+
+    <!-- ---- KIRISH ---- -->
+    <div id="view-login">
+      <h2>Boshqaruv paneliga kirish</h2>
+      <p class="sub">Faqat tashkilot ma'sullari uchun. Admin foydalanuvchi nomi va admin kodini kiriting.</p>
+      <div class="login-error" id="login-error"><span>⚠️</span><span>Admin foydalanuvchi nomi yoki kod noto'g'ri.</span></div>
+      <form onsubmit="return false;">
+        <div class="form-field"><label>Admin foydalanuvchi nomi</label><input type="text" id="login-user" placeholder="admin" autocomplete="username"></div>
+        <div class="form-field">
+          <label>Admin kodi</label>
+          <div class="pw-wrap">
+            <input type="password" id="login-code" placeholder="••••••••" autocomplete="current-password">
+            <button type="button" class="pw-toggle" onclick="togglePw('login-code',this)">👁️</button>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="doLogin()">Kirish →</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="sidebar-scrim" onclick="closeSidebar()"></div>
+<div id="app">
+  <aside id="sidebar">
+    <div class="sb-brand">
+      <div class="mark">🌿</div>
+      <div><b>Bolalar Harakati</b><span>Chortoq · Admin</span></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-section-label">Boshqaruv</div>
+      <a href="#" class="sb-link active" data-panel="dashboard" onclick="switchPanel('dashboard');return false;"><span class="ic">🏠</span> Boshqaruv taxtasi</a>
+      <a href="#" class="sb-link" data-panel="arizalar" onclick="switchPanel('arizalar');return false;"><span class="ic">📋</span> Arizalar <span class="badge-count" id="sb-app-badge" style="display:none;">0</span></a>
+      <a href="#" class="sb-link" data-panel="natijalar" onclick="switchPanel('natijalar');return false;"><span class="ic">📊</span> Test natijalari</a>
+      <div class="sb-section-label">Tizim</div>
+      <a href="#" class="sb-link" data-panel="sozlamalar" onclick="switchPanel('sozlamalar');return false;"><span class="ic">⚙️</span> Sozlamalar</a>
+      <a href="index.html" class="sb-link"><span class="ic">🌐</span> Saytga qaytish</a>
+    </nav>
+    <div class="sb-pulse">
+      <div class="lbl">Jonli faoliyat</div>
+      <svg viewBox="0 0 220 34" preserveAspectRatio="none">
+        <polyline id="pulse-line" points="0,20 20,20 28,6 36,30 44,18 60,18 220,18" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="sb-foot">
+      <div class="sb-user">
+        <div class="sb-avatar" id="sb-avatar">—</div>
+        <div class="who"><b id="sb-username">—</b><span>Administrator</span></div>
+        <button class="sb-logout" onclick="doLogout()" title="Chiqish">⏻</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="main-col">
+    <header id="topbar">
+      <button class="sb-toggle" onclick="openSidebar()">☰</button>
+      <div class="tb-title" id="tb-title">Boshqaruv taxtasi</div>
+      <div class="tb-search" id="tb-search-wrap" style="display:none;">
+        <span class="sic">🔍</span>
+        <input type="text" id="tb-search-input" placeholder="Qidirish...">
+      </div>
+      <div class="tb-right">
+        <button class="btn btn-icon btn-ghost tb-bell" id="tb-bell" onclick="switchPanel('arizalar')" title="Kutilayotgan arizalar">🔔<span class="dot"></span></button>
+      </div>
+    </header>
+
+    <div class="shell">
+
+      <!-- ===== DASHBOARD ===== -->
+      <section class="panel active" id="panel-dashboard">
+        <div class="panel-head">
+          <div>
+            <h1>Xush kelibsiz 👋</h1>
+            <p>Tashkilotingizning umumiy holati bir qarashda.</p>
+          </div>
+        </div>
+
+        <div class="stat-row" style="grid-template-columns:repeat(3,1fr);">
+          <div class="stat-box"><div class="ic">📋</div><div><div class="n" id="kpi-applications">0</div><div class="l">Jami arizalar</div></div></div>
+          <div class="stat-box"><div class="ic">⏳</div><div><div class="n" id="kpi-pending">0</div><div class="l">Kutilayotgan arizalar</div></div></div>
+          <div class="stat-box"><div class="ic">📊</div><div><div class="n" id="kpi-tests">0</div><div class="l">Test topshirganlar</div></div></div>
+        </div>
+
+        <div class="grid2">
+          <div class="panel-card">
+            <div class="card-head"><h3>🕓 So'nggi arizalar</h3><span class="pill-link" onclick="switchPanel('arizalar')" style="cursor:pointer;">Barchasini ko'rish →</span></div>
+            <div class="activity-feed" id="dash-recent-apps"></div>
+          </div>
+          <div class="panel-card">
+            <div class="card-head"><h3>🧭 Yo'nalishlar taqsimoti</h3></div>
+            <div id="dash-donut"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ARIZALAR ===== -->
+      <section class="panel" id="panel-arizalar">
+        <div class="panel-head">
+          <div><h1>Arizalar</h1><p>Foydalanuvchilardan kelib tushgan ariza va so'rovlarni ko'rib chiqing.</p></div>
+          <div class="panel-actions">
+            <button class="btn btn-outline btn-sm" onclick="exportApplicationsCSV()">⬇️ CSV yuklab olish</button>
+          </div>
+        </div>
+
+        <div class="stat-row" style="grid-template-columns:repeat(3,1fr);">
+          <div class="stat-box"><div class="ic">📋</div><div><div class="n" id="app-total">0</div><div class="l">Jami arizalar</div></div></div>
+          <div class="stat-box"><div class="ic" style="background:var(--sage);color:var(--green-deep);">✅</div><div><div class="n" id="app-accepted">0</div><div class="l">Qabul qilingan</div></div></div>
+          <div class="stat-box"><div class="ic" style="background:var(--gold-soft);">⏳</div><div><div class="n" id="app-pending">0</div><div class="l">Kutilmoqda</div></div></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="toolbar">
+            <div class="tb-search"><span class="sic">🔍</span><input type="text" id="app-search" placeholder="Ism, telefon yoki Telegram..." oninput="renderApplications()"></div>
+            <select class="filter-select" id="app-filter-status" onchange="renderApplications()">
+              <option value="">Barcha statuslar</option>
+              <option value="Kutilmoqda">Kutilmoqda</option>
+              <option value="Qabul qilindi">Qabul qilindi</option>
+            </select>
+            <select class="filter-select" id="app-filter-dir" onchange="renderApplications()">
+              <option value="">Barcha yo'nalishlar</option>
+            </select>
+          </div>
+
+          <div class="bulk-bar" id="bulk-bar">
+            <span id="bulk-count">0 ta tanlandi</span>
+            <div class="spacer"></div>
+            <button class="btn btn-outline btn-sm" onclick="bulkAccept()">✅ Qabul qilish</button>
+            <button class="btn btn-danger btn-sm" onclick="bulkDelete()">🗑️ O'chirish</button>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead><tr>
+                <th style="width:34px;"><input type="checkbox" class="chk" id="app-select-all" onchange="toggleSelectAll(this)"></th>
+                <th class="sortable" data-sort="name" onclick="setAppSort('name')">F.I.SH <span class="arrow">↕</span></th>
+                <th>Telefon</th><th>Telegram</th>
+                <th class="sortable" data-sort="direction" onclick="setAppSort('direction')">Yo'nalish <span class="arrow">↕</span></th>
+                <th class="sortable sorted" data-sort="date" onclick="setAppSort('date')">Sana <span class="arrow">↓</span></th>
+                <th>Status</th><th>Amallar</th>
+              </tr></thead>
+              <tbody id="app-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TEST NATIJALARI ===== -->
+      <section class="panel" id="panel-natijalar">
+        <div class="panel-head">
+          <div><h1>Test natijalari</h1><p>Qiziqishlarni aniqlash testi bo'yicha statistikalar.</p></div>
+        </div>
+        <div class="stat-row" style="grid-template-columns:repeat(3,1fr);">
+          <div class="stat-box"><div class="ic">🧑‍🎓</div><div><div class="n" id="test-total">0</div><div class="l">Jami testdan o'tganlar</div></div></div>
+          <div class="stat-box"><div class="ic" style="background:var(--gold-soft);">🏆</div><div><div class="n" id="test-top" style="font-size:18px;">—</div><div class="l">Eng ko'p tanlangan yo'nalish</div></div></div>
+          <div class="stat-box"><div class="ic">📈</div><div><div class="n" id="test-avg">0%</div><div class="l">O'rtacha mos kelish foizi</div></div></div>
+        </div>
+        <div class="panel-card">
+          <h3>Yo'nalishlar bo'yicha taqsimot</h3>
+          <div class="donut-wrap" id="natijalar-donut"></div>
+        </div>
+      </section>
+
+      <!-- ===== SOZLAMALAR ===== -->
+      <section class="panel" id="panel-sozlamalar">
+        <div class="panel-head">
+          <div><h1>Sozlamalar</h1><p>Admin hisobingizni va tashkilot ma'lumotlarini boshqaring.</p></div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="panel-card">
+            <h3>🔑 Admin ma'lumotlarini almashtirish</h3>
+            <div class="form-field"><label>Joriy admin kodi</label><input type="password" id="cp-old" placeholder="••••••••"></div>
+            <div class="form-field"><label>Yangi admin foydalanuvchi nomi</label><input type="text" id="cp-new-user" placeholder="admin"></div>
+            <div class="form-field"><label>Yangi admin kodi</label><input type="password" id="cp-new" placeholder="Kamida 6 belgi"></div>
+            <div class="form-field"><label>Yangi kodni tasdiqlang</label><input type="password" id="cp-new2" placeholder="Qayta kiriting"></div>
+            <button class="btn btn-primary btn-sm" onclick="changePassword()">Ma'lumotlarni yangilash</button>
+          </div>
+
+          <div class="panel-card">
+            <div class="danger-zone">
+              <h4>⚠️ Xavfli hudud</h4>
+              <p>Barcha arizalar va test natijalarini butunlay o'chirish. Bu amalni orqaga qaytarib bo'lmaydi.</p>
+              <button class="btn btn-danger btn-sm" onclick="confirmClearAllData()">Barcha ma'lumotlarni tozalash</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============ GENERIC CONFIRM MODAL ============ -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-box" id="modal-box">
+    <div class="modal-ic" id="modal-ic">⚠️</div>
+    <h3 id="modal-title">Ishonchingiz komilmi?</h3>
+    <p id="modal-desc">Bu amalni tasdiqlaysizmi?</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline btn-sm" onclick="closeModal()">Bekor qilish</button>
+      <button class="btn btn-danger btn-sm" id="modal-confirm-btn">Tasdiqlash</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toast-stack"></div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

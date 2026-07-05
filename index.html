@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bolalar Harakati — Chortoq tumani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- EmailJS: haqiqiy Gmailga kod yuborish uchun. Sozlash bo'yicha qo'llanma pastda EMAILJS_CONFIG yonida. -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav id="navbar">
+  <div class="nav-row wrap">
+    <a href="#home" class="logo">
+      <span class="logo-mark">🌿</span>
+      <span class="logo-text">Bolalar Harakati<small>Chortoq tumani</small></span>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="#home">Bosh sahifa</a>
+      <a href="#yonalishlar">Yo'nalishlar</a>
+      <a href="#test">Test</a>
+      <a href="#ariza">Ariza</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" id="account-btn" onclick="toggleAccountUI()">👤 Kirish</button>
+      <a href="#ariza" class="btn btn-primary" id="ariza-nav-btn">Ariza topshirish</a>
+      <button class="nav-toggle" onclick="document.getElementById('nav-links').classList.toggle('open')">☰</button>
+    </div>
+  </div>
+  <div class="account-pop" id="account-pop">
+    <div class="pop-head">
+      <div class="pop-avatar" id="pop-avatar">—</div>
+      <div>
+        <div class="name" id="pop-name">—</div>
+        <div class="phone" id="pop-email">—</div>
+      </div>
+    </div>
+    <button onclick="openCabinet()">🗂️ Mening kabinetim</button>
+    <button onclick="scrollToId('ariza')">📋 Ariza topshirish</button>
+    <button onclick="logoutUser()">🚪 Chiqish</button>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section id="home">
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+  <svg class="ridge" viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 160 L120 100 L240 150 L360 70 L480 140 L600 90 L720 150 L840 60 L960 130 L1080 80 L1200 150 L1320 100 L1440 160 L1440 200 L0 200 Z" fill="#E9F2E7"/>
+    <path d="M0 180 L160 140 L320 170 L480 120 L640 165 L800 130 L960 175 L1120 140 L1280 175 L1440 150 L1440 200 L0 200 Z" fill="#FAF8F3"/>
+  </svg>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">O'zbekiston Bolalar Tashkiloti · Chortoq Tumani sardorlari</span>
+      <h1 class="hero-title">Har bir bola o'z <em>yo'nalishini</em> shu yerda topadi</h1>
+      <p class="hero-desc">Ilm-fan, sport, san'at va IT yo'nalishlarida tuman yoshlarini birlashtiramiz. Qiziqishingizni aniqlang, jamoaga qo'shiling va loyihalarimizda ishtirok eting.</p>
+      <div class="hero-cta">
+        <a href="#test" class="btn btn-gold">🧭 Qiziqishimni aniqlash</a>
+        <a href="#ariza" class="btn btn-outline">Ariza topshirish</a>
+      </div>
+      <div class="hero-mini-stats">
+        <div class="mini-stat"><b>8</b><span>Yo'nalish</span></div>
+        <div class="mini-stat"><b>36+</b><span>Tadbir</span></div>
+        <div class="mini-stat"><b>1240+</b><span>Yoshlar</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="orbit-float orbit-float-1" onclick="scrollToId('yonalishlar')">🏆 36+ tadbir</div>
+      <div class="orbit-float orbit-float-2" onclick="scrollToId('yonalishlar')">✨ 9 yo'nalish</div>
+      <svg class="compass" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="coreGrad" cx="35%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="#2FA864"/>
+            <stop offset="100%" stop-color="#143C2B"/>
+          </radialGradient>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#C99A3C" stop-opacity=".55"/>
+            <stop offset="100%" stop-color="#1F7A4D" stop-opacity=".35"/>
+          </linearGradient>
+        </defs>
+
+        <circle cx="200" cy="200" r="188" fill="none" stroke="#D3E3D0" stroke-width="1"/>
+        <g class="orbit-spin">
+          <circle cx="200" cy="200" r="158" fill="none" stroke="url(#ringGrad)" stroke-width="1.5" stroke-dasharray="2 8" stroke-linecap="round"/>
+        </g>
+
+        <!-- 9 ta yo'nalish tugunlari -->
+        <g font-family="Manrope,sans-serif">
+          <g class="node-pop node-link" style="animation-delay:.05s" onclick="goToDirection(0)">
+            <circle cx="200" cy="42" r="26" fill="#FFFFFF" stroke="#E9F2E7" stroke-width="2"/>
+            <text x="200" y="51" text-anchor="middle" font-size="22">⚔️</text>
+          </g>
+          <g class="node-pop node-link" style="animation-delay:.1s" onclick="goToDirection(1)">
+            <circle cx="301.6" cy="79" r="26" fill="#FFFFFF" stroke="#E9F2E7" stroke-width="2"/>
+            <text x="301.6" y="88" text-anchor="middle" font-size="22">🌍</text>
+          </g>
+          <g class="node-pop node-link" style="animation-delay:.15s" onclick="goToDirection(2)">
+            <circle cx="355.6" cy="172.6" r="26" fill="#FFFFFF" stroke="#E9F2E7" stroke-width="2"/>
+            <text x="355.6" y="181.6" text-anchor="middle" font-size="22">🤖</text>
+          </g>
+          <g class="node-pop node-link" style="animation-delay:.2s" onclick="goToDirection(3)">
+            <circle cx="336.8" cy="279" r="26" fill="#FFFFFF" stroke="#E9F2E7" stroke-width="2"/>
+            <text x="336.8" y="288" text-anchor="middle" font-size="22">🌱</text>
+          </g>
+          <g class="node-pop node-link" style="animation-delay:.25s" onclick="goToDirection(4)">
+            <circle cx="254" cy="348.5" r="26" fill="#FFFFFF" stroke="#E9F2E7" stroke-width="2"/>
+            <text x="254" y="357.5" text-anchor="middle" font-size="22">📚</text>
+          </g>
+          <g class="node-pop node-link" style="animation-delay:.3s" onclick="goToDirection(5)">
+            <circle cx="146" cy="348.5" r="26" fill="#FFFFFF" stroke="#E9F2E7" stroke-width="2"/>
+            <text x="146" y="357.5" text-anchor="middle" font-size="22">🎓</text>
+          </g>
+          <g class="node-pop node-link" style="animation-delay:.35s" onclick="goToDirection(6)">
+            <circle cx="63.2" cy="279" r="26" fill="#FFFFFF" stroke="#E9F2E7" stroke-width="2"/>
+            <text x="63.2" y="288" text-anchor="middle" font-size="22">🎨</text>
+          </g>
+          <g class="node-pop node-link" style="animation-delay:.4s" onclick="goToDirection(7)">
+            <circle cx="44.4" cy="172.6" r="26" fill="#FFFFFF" stroke="#E9F2E7" stroke-width="2"/>
+            <text x="44.4" y="181.6" text-anchor="middle" font-size="22">📷</text>
+          </g>
+          <g class="node-pop node-link" style="animation-delay:.45s" onclick="goToDirection(8)">
+            <circle cx="98.4" cy="79" r="26" fill="#FFFFFF" stroke="#E9F2E7" stroke-width="2"/>
+            <text x="98.4" y="88" text-anchor="middle" font-size="22">👥</text>
+          </g>
+        </g>
+
+        <title>Yo'nalishni ko'rish uchun bosing</title>
+
+        <!-- Markaziy nishon -->
+        <circle cx="200" cy="200" r="64" fill="url(#coreGrad)"/>
+        <circle cx="200" cy="200" r="64" fill="none" stroke="#fff" stroke-width="3" opacity=".18"/>
+        <text x="200" y="212" text-anchor="middle" font-size="42">🌿</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section id="stats">
+  <div class="wrap stats-grid">
+    <div class="stat-card"><div class="stat-num" data-target="1240">0</div><div class="stat-label">Qamrab olingan yoshlar</div></div>
+    <div class="stat-card"><div class="stat-num" data-target="36">0</div><div class="stat-label">O'tkazilgan tadbirlar</div></div>
+    <div class="stat-card"><div class="stat-num" data-target="580">0</div><div class="stat-label">Faol a'zolar</div></div>
+    <div class="stat-card"><div class="stat-num" data-target="4">0</div><div class="stat-label">Rivojlanish yo'nalishi</div></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="section">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <span class="eyebrow">Tashkilot haqida</span>
+      <h2 class="section-title">Yoshlar salohiyatini rivojlantirish maskani</h2>
+
+      <ul class="about-list">
+        <li>
+          <span class="num">01</span>
+          <span>Bolalar va yoshlarni turli yo‘nalishlardagi to‘garaklar, loyihalar hamda tashabbuslarga jalb qilamiz.</span>
+        </li>
+
+        <li>
+          <span class="num">02</span>
+          <span>Hududlarda ma'naviy-ma'rifiy, sport, ijodiy va innovatsion tadbirlarni muntazam tashkil etamiz.</span>
+        </li>
+
+        <li>
+          <span class="num">03</span>
+          <span>Har bir ishtirokchining qiziqishi va salohiyatiga mos yo‘nalishni tanlashiga ko‘maklashamiz.</span>
+        </li>
+
+        <li>
+          <span class="num">04</span>
+          <span>Faol yoshlarni tuman, viloyat va respublika miqyosidagi tanlov hamda loyihalarda ishtirok etishga yo‘naltiramiz.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="about-quote reveal" style="transition-delay:.1s">
+      “Bolalar Harakati — bu har bir bolaning iste'dodi, tashabbusi va salohiyatini ro‘yobga chiqarishga xizmat qiluvchi zamonaviy yoshlar harakati.”
+      <span>— O‘zbekiston Bolalar Harakati</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ YO'NALISHLAR ============ -->
+<section id="yonalishlar" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Yo'nalishlar</span>
+      <h2 class="section-title">Bolalar harakatining 9 ta yo'nalishi</h2>
+      <p class="section-desc">
+        Har bir yo'nalish o'quvchilarning qiziqishi, iste'dodi va liderlik salohiyatini rivojlantirishga qaratilgan.
+      </p>
+    </div>
+
+    <div class="dir-grid">
+
+      <!-- 1. Bosh sardor -->
+      <div class="dir-card reveal">
+        <div class="dir-icon" style="background:#E9F2E7;">👥</div>
+        <h3>Bosh sardor</h3>
+        <p>Bolalar harakatining barcha yo'nalishlari faoliyatini muvofiqlashtiradi, sardorlar jamoasini boshqaradi va o'quvchilar tashabbuslarini qo'llab-quvvatlaydi.</p>
+        <div class="dir-tags">
+          <span>Boshqaruv</span>
+          <span>Muvofiqlashtirish</span>
+          <span>Liderlik</span>
+        </div>
+      </div>
+
+      <!-- 2. Jasorat -->
+      <div class="dir-card reveal" style="transition-delay:.05s">
+        <div class="dir-icon" style="background:#F3E6C8;">⚔️</div>
+        <h3>Jasorat</h3>
+        <p>Yoshlarda vatanparvarlik, jasorat, intizom va fuqarolik mas'uliyatini shakllantirish, harbiy-vatanparvarlik ruhidagi tadbirlarni tashkil etishga yo'naltirilgan.</p>
+        <div class="dir-tags">
+          <span>Vatanparvarlik</span>
+          <span>Jasorat</span>
+          <span>Intizom</span>
+        </div>
+      </div>
+
+      <!-- 3. Ustoz AI -->
+      <div class="dir-card reveal" style="transition-delay:.1s">
+        <div class="dir-icon"><img src="img/ustoz-ai.png" alt="Ustoz AI" loading="lazy"></div>
+        <h3>Ustoz AI</h3>
+        <p>Sun'iy intellekt, IT va zamonaviy kasblarni o'rganishga qiziqishni rivojlantiradi, platformadagi videodarslar va amaliy loyihalar orqali ko'nikmalarni oshiradi.</p>
+        <div class="dir-tags">
+          <span>AI</span>
+          <span>IT</span>
+          <span>Zamonaviy kasblar</span>
+        </div>
+      </div>
+
+      <!-- 4. Matbuot va media -->
+      <div class="dir-card reveal" style="transition-delay:.15s">
+        <div class="dir-icon" style="background:#F3E6C8;">📷</div>
+        <h3>Matbuot va media</h3>
+        <p>Media savodxonligini rivojlantirish, foto va videokontent yaratish, jurnalistika hamda maktab hayotini ommaviy axborot vositalarida yoritishni qo'llab-quvvatlaydi.</p>
+        <div class="dir-tags">
+          <span>Media</span>
+          <span>Jurnalistika</span>
+          <span>Kontent</span>
+        </div>
+      </div>
+
+      <!-- 5. Yashil makon -->
+      <div class="dir-card reveal" style="transition-delay:.2s">
+        <div class="dir-icon" style="background:#E9F2E7;">🌱</div>
+        <h3>Yashil makon</h3>
+        <p>Ekologik madaniyatni rivojlantirish, tabiatni asrash, ko'kalamzorlashtirish va ekologik aksiyalarda faol ishtirok etishni targ'ib qiladi.</p>
+        <div class="dir-tags">
+          <span>Ekologiya</span>
+          <span>Tabiat</span>
+          <span>Yashil makon</span>
+        </div>
+      </div>
+
+      <!-- 6. Ibrat farzandlari -->
+      <div class="dir-card reveal" style="transition-delay:.25s">
+        <div class="dir-icon"><img src="img/ibrat-farzandlari.png" alt="Ibrat farzandlari" loading="lazy"></div>
+        <h3>Ibrat farzandlari</h3>
+        <p>O'quvchilarning xorijiy tillarni o'rganishga qiziqishini oshirish, Ibrat Academy platformasi orqali bilim olish va xalqaro imkoniyatlardan foydalanishga ko'maklashadi.</p>
+        <div class="dir-tags">
+          <span>Xorijiy tillar</span>
+          <span>Ibrat Academy</span>
+        </div>
+      </div>
+
+      <!-- 7. Qizlar akademiyasi -->
+      <div class="dir-card reveal" style="transition-delay:.3s">
+        <div class="dir-icon"><img src="img/qizlar-akademiyasi.png" alt="Qizlar akademiyasi" loading="lazy"></div>
+        <h3>Qizlar akademiyasi</h3>
+        <p>Qizlarning liderlik salohiyatini rivojlantirish, kasb-hunar egallash, shaxsiy rivojlanish va tadbirkorlik ko'nikmalarini qo'llab-quvvatlaydi.</p>
+        <div class="dir-tags">
+          <span>Liderlik</span>
+          <span>Kasb-hunar</span>
+        </div>
+      </div>
+
+      <!-- 8. Mutolaa -->
+      <div class="dir-card reveal" style="transition-delay:.35s">
+        <div class="dir-icon"><img src="img/mutolaa.jpg" alt="Mutolaa" loading="lazy"></div>
+        <h3>Mutolaa</h3>
+        <p>Kitobxonlik madaniyatini rivojlantirish, mutolaa marafonlari, adabiy uchrashuvlar va kitob targ'iboti orqali yoshlarning bilim doirasini kengaytiradi.</p>
+        <div class="dir-tags">
+          <span>Kitobxonlik</span>
+          <span>Mutolaa</span>
+        </div>
+      </div>
+
+      <!-- 9. Iqtidor -->
+      <div class="dir-card reveal" style="transition-delay:.4s">
+        <div class="dir-icon" style="background:#E9F2E7;">🎨</div>
+        <h3>Iqtidor</h3>
+        <p>Iste'dodli o'quvchilarni aniqlash, ularning fan, san'at, madaniyat va ijodiy yo'nalishlardagi qobiliyatlarini rivojlantirishga xizmat qiladi.</p>
+        <div class="dir-tags">
+          <span>Iqtidor</span>
+          <span>Ijod</span>
+          <span>San'at</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEST ============ -->
+<section id="test" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" style="background:rgba(255,255,255,.12);color:#E3F0D8;">Qiziqish testi</span>
+      <h2 class="section-title">O'zingizga mos yo'nalishni toping</h2>
+      <p class="section-desc">10 ta savolga javob bering — sizga eng mos yo'nalishni aniqlaymiz.</p>
+    </div>
+    <div class="test-card reveal" id="test-card">
+      <!-- Start screen -->
+      <div id="test-start" class="test-start">
+        <h3>Testni boshlashga tayyormisiz?</h3>
+        <p>Bir necha daqiqa vaqt ajrating — natija sizga mos yo'nalish va foiz ko'rinishida taqdim etiladi.</p>
+        <button class="btn btn-primary" onclick="startTest()">Testni boshlash →</button>
+      </div>
+
+      <!-- Question screen -->
+      <div id="test-question-screen" style="display:none;">
+        <div class="test-progress-row">
+          <div class="test-progress-track"><div class="test-progress-fill" id="test-progress-fill"></div></div>
+          <div class="test-progress-label" id="test-progress-label">1 / 10</div>
+        </div>
+        <div class="test-q-num" id="test-q-eyebrow">Savol 1</div>
+        <div class="test-question" id="test-question-text">—</div>
+        <div class="test-options" id="test-options"></div>
+        <div class="test-nav">
+          <button class="btn btn-outline" id="test-back-btn" onclick="testBack()">← Orqaga</button>
+          <span></span>
+        </div>
+      </div>
+
+      <!-- Result screen -->
+      <div id="test-result" class="test-result">
+        <div class="result-badge">
+          <div class="result-emoji" id="result-emoji">🏆</div>
+          <div>
+            <div class="result-pct" id="result-pct-text">—</div>
+            <div class="result-name" id="result-name-text">—</div>
+          </div>
+        </div>
+        <div class="result-bars" id="result-bars"></div>
+        <div class="test-actions">
+          <button class="btn btn-gold" onclick="goToArizaFromTest()">📋 Ariza topshirish</button>
+          <button class="btn btn-outline" onclick="restartTest()">↺ Qayta topshirish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARIZA ============ -->
+<section id="ariza" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Ariza</span>
+      <h2 class="section-title">Bolalar Harakatiga qo'shiling</h2>
+      <p class="section-desc">3 qadamda arizangizni to'ldiring — biz tez orada siz bilan bog'lanamiz.</p>
+    </div>
+
+    <div class="ariza-card reveal">
+      <form id="ariza-form" onsubmit="return false;">
+        <div class="steps-row">
+          <div class="step-pill active" id="pill-1"><i></i></div>
+          <div class="step-pill" id="pill-2"><i></i></div>
+          <div class="step-pill" id="pill-3"><i></i></div>
+        </div>
+        <div class="steps-label">
+          <span id="lbl-1" class="active">1. Shaxsiy</span>
+          <span id="lbl-2">2. Aloqa</span>
+          <span id="lbl-3">3. Yo'nalish</span>
+        </div>
+
+        <!-- STEP 1 -->
+        <div class="form-step active" id="step-1">
+          <div class="form-grid">
+            <div class="form-field"><label>Ism *</label><input type="text" id="f-ism" placeholder="Ali"></div>
+            <div class="form-field"><label>Familiya *</label><input type="text" id="f-familiya" placeholder="Karimov"></div>
+            <div class="form-field"><label>Sharif (otasining ismi)</label><input type="text" id="f-sharif" placeholder="Umarovich"></div>
+            <div class="form-field"><label>Tug'ilgan sana *</label><input type="date" id="f-tugilgan"></div>
+          </div>
+          <div class="form-field">
+            <label>Jinsi *</label>
+            <div class="gender-row">
+              <button type="button" class="gender-opt" data-val="O'g'il bola" onclick="selectGender(this)">O'g'il bola</button>
+              <button type="button" class="gender-opt" data-val="Qiz bola" onclick="selectGender(this)">Qiz bola</button>
+            </div>
+          </div>
+          <div class="form-nav"><span></span><button type="button" class="btn btn-primary" onclick="nextStep(1)">Keyingi →</button></div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="form-step" id="step-2">
+          <div class="form-field"><label>Telefon raqami *</label><input type="tel" id="f-phone" placeholder="+998 90 123 45 67"></div>
+          <div class="form-field"><label>Telegram (ixtiyoriy)</label><input type="text" id="f-telegram" placeholder="@username"></div>
+          <div class="form-field"><label>Email (ixtiyoriy)</label><input type="email" id="f-email" placeholder="email@example.com"></div>
+          <div class="form-nav"><button type="button" class="btn btn-outline" onclick="prevStep(2)">← Orqaga</button><button type="button" class="btn btn-primary" onclick="nextStep(2)">Keyingi →</button></div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="form-step" id="step-3">
+          <div class="dir-pick-grid" id="dir-pick-grid">
+            <label class="dir-pick" data-dir="Ilm-fan va Sardorlik"><span class="dot"></span><span><b>📚 Ilm-fan va Sardorlik</b></span></label>
+            <label class="dir-pick" data-dir="Sport va Ekologiya"><span class="dot"></span><span><b>🏃 Sport va Ekologiya</b></span></label>
+            <label class="dir-pick" data-dir="San'at va Madaniyat"><span class="dot"></span><span><b>🎨 San'at va Madaniyat</b></span></label>
+            <label class="dir-pick" data-dir="IT va Media"><span class="dot"></span><span><b>💻 IT va Media</b></span></label>
+          </div>
+          <div class="form-nav"><button type="button" class="btn btn-outline" onclick="prevStep(3)">← Orqaga</button><button type="button" class="btn btn-gold" onclick="submitAriza()">Arizani yuborish ✓</button></div>
+        </div>
+      </form>
+
+      <!-- SUCCESS -->
+      <div class="ariza-success" id="ariza-success">
+        <div class="check">✓</div>
+        <h3>Arizangiz qabul qilindi!</h3>
+        <p>Tez orada operatorlarimiz siz bilan bog'lanishadi. E'tiboringiz uchun rahmat.</p>
+        <button class="btn btn-primary" style="margin-top:22px;" onclick="resetArizaForm()">Yangi ariza yuborish</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><span class="logo-mark">🌿</span> Bolalar Harakati</div>
+        <p class="foot-desc">O'zbekiston Bolalar Tashkiloti Chortoq tumani filiali — yoshlarni rivojlantirish, qiziqishlarini aniqlash va loyihalarga jalb qilish markazi.</p>
+      </div>
+      <div>
+        <h4>Havolalar</h4>
+        <div class="foot-links">
+          <a href="#home">Bosh sahifa</a>
+          <a href="#yonalishlar">Yo'nalishlar</a>
+          <a href="#test">Test</a>
+          <a href="#ariza">Ariza</a>
+        </div>
+      </div>
+      <div>
+        <h4>Aloqa</h4>
+        <div class="foot-links">
+          <a href="https://maps.google.com/?q=Chortoq+tumani+Namangan+viloyati" target="_blank" rel="noopener">📍 Chortoq tumani, Namangan viloyati</a>
+          <a href="tel:+998943520123">📞 +998 94 352 01 23</a>
+          <a href="tel:+998932627474">📞 +998 93 262 74 7</a>
+          <a href="mailto:bolalarharakati.chortoq@gmail.com">✉️ bolalarharakati.chortoq@gmail.com</a>
+          <a href="https://t.me/ChortoqBT_bot" target="_blank" rel="noopener">💬 Telegram bot: @ChortoqBT_bot</a>
+          <a href="https://t.me/chortoq_sardorlari" target="_blank" rel="noopener">💬 Telegram kanal: @chortoq_sardorlari</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Bolalar Harakati — Chortoq tumani. Barcha huquqlar himoyalangan.</span>
+      <a href="admin.html">Admin panel</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ ACCOUNT MODAL ============ -->
+<div class="modal-overlay" id="account-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeAccountModal()">✕</button>
+
+    <div id="acc-step-1">
+      <h3>Hisobga kirish</h3>
+      <p class="sub">Ism va Gmail manzilingizni kiriting. Tasdiqlash kodi shu manzilga yuboriladi.</p>
+      <div class="form-field"><label>Ism</label><input type="text" id="acc-name" placeholder="Ismingiz"></div>
+      <div class="form-field"><label>Gmail manzili</label><input type="email" id="acc-email" placeholder="ism@gmail.com"></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="sendAccCode()">Kod yuborish →</button>
+    </div>
+
+    <div id="acc-step-2" style="display:none;">
+      <h3>Kodni tasdiqlang</h3>
+      <p class="sub">6 xonali tasdiqlash kodi <strong id="acc-sent-email">—</strong> manziliga yuborildi.</p>
+      <div class="form-field"><label>Tasdiqlash kodi</label><input type="text" id="acc-code" inputmode="numeric" maxlength="6" placeholder="- - - - - -" style="letter-spacing:.3em;text-align:center;font-weight:700;"></div>
+      <div id="acc-code-err" style="color:#B3261E;font-size:12.5px;margin:-8px 0 12px;display:none;">Kod noto'g'ri. Qaytadan urinib ko'ring.</div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="verifyAccCode()">Tasdiqlash →</button>
+      <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:13px;">
+        <a href="javascript:void(0)" onclick="backToAccStep1()" style="color:var(--ink-soft);">← Orqaga</a>
+        <a href="javascript:void(0)" onclick="sendAccCode(true)" style="color:var(--green);font-weight:700;">Kodni qayta yuborish</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MENING KABINETIM MODAL ============ -->
+<div class="modal-overlay" id="cabinet-modal">
+  <div class="modal-box cabinet-box">
+    <button class="modal-close" onclick="closeCabinet()">✕</button>
+
+    <div class="cabinet-header">
+      <div class="cabinet-avatar" id="cab-avatar">—</div>
+      <div class="cabinet-id">
+        <div class="cabinet-name-row">
+          <h3 id="cab-name-display">—</h3>
+          <button class="cab-edit-btn" onclick="toggleNameEdit(true)" title="Ismni tahrirlash">✏️</button>
+        </div>
+        <div class="cabinet-name-edit" id="cab-name-edit" style="display:none;">
+          <input type="text" id="cab-name-input" placeholder="Ismingiz">
+          <button class="btn btn-primary" style="padding:8px 14px;font-size:12.5px;" onclick="saveProfileName()">Saqlash</button>
+          <button class="btn btn-outline" style="padding:8px 14px;font-size:12.5px;" onclick="toggleNameEdit(false)">Bekor qilish</button>
+        </div>
+        <div class="cabinet-email" id="cab-email">—</div>
+      </div>
+    </div>
+
+    <div class="cabinet-stats-row">
+      <div class="cab-stat"><b id="cab-stat-apps">0</b><span>Arizalar</span></div>
+      <div class="cab-stat"><b id="cab-stat-tests">0</b><span>Test topshirgan</span></div>
+      <div class="cab-stat"><b id="cab-stat-best">—</b><span>Eng mos yo'nalish</span></div>
+    </div>
+
+    <div class="cabinet-tabs">
+      <button class="cab-tab active" data-tab="apps" onclick="cabTab('apps',this)">📋 Mening arizalarim</button>
+      <button class="cab-tab" data-tab="tests" onclick="cabTab('tests',this)">📊 Test tarixim</button>
+    </div>
+
+    <div class="cab-panel active" id="cab-panel-apps"></div>
+    <div class="cab-panel" id="cab-panel-tests"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
